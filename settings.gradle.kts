@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 rootProject.name = "HesabiStore"
 
 include(":app")
+include(":desktop")
