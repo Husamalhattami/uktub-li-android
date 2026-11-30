@@ -18,9 +18,14 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Msi, TargetFormat.Exe)
             packageName = "HesabiStore"
-            packageVersion = "1.0.0"
+            packageVersion = "1.0.1"
             description = "Hesabi Store - Windows desktop application"
             vendor = "Hesabi Store"
+            windows {
+                console = true
+                perUserInstall = true
+                dirChooser = true
+            }
         }
     }
 }

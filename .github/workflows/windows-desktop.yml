@@ -32,7 +32,7 @@ jobs:
       - name: Upload Windows installers
         uses: actions/upload-artifact@v4
         with:
-          name: HesabiStore-Windows-${{ github.sha }}
+          name: HesabiStore-Windows-1.0.1-${{ github.sha }}
           path: |
             desktop/build/compose/binaries/main/msi/*.msi
             desktop/build/compose/binaries/main/exe/*.exe
