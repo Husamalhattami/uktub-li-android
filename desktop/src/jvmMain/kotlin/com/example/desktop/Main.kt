@@ -1,4 +1,5 @@
 package com.example.desktop
+import com.example.desktop.data.LocalStore
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +44,7 @@ private val Teal = Color(0xFF0E7490)
 private val Background = Color(0xFFF5F7FA)
 
 fun main() = application {
+    val localStore = remember { LocalStore.open() }
     val state = rememberWindowState(
         position = WindowPosition.Aligned(Alignment.Center),
         size = DpSize(1280.dp, 800.dp)
@@ -55,14 +57,14 @@ fun main() = application {
     ) {
         MaterialTheme(colorScheme = lightColorScheme(primary = Navy, secondary = Teal)) {
             Surface(modifier = Modifier.fillMaxSize(), color = Background) {
-                DesktopHome(onExit = ::exitApplication)
+                DesktopHome(onExit = ::exitApplication, storedItems = localStore.snapshot().openingBalances.size)
             }
         }
     }
 }
 
 @Composable
-private fun DesktopHome(onExit: () -> Unit) {
+private fun DesktopHome(onExit: () -> Unit, storedItems: Int) {
     Column(
         modifier = Modifier.fillMaxSize().padding(28.dp),
         horizontalAlignment = Alignment.End
@@ -90,7 +92,7 @@ private fun DesktopHome(onExit: () -> Unit) {
         ) {
             Column(modifier = Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.End) {
                 Text("لوحة المحل", color = Navy, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                Text("هذه بداية نسخة Windows الأصلية. سيتم ربط العمليات والبيانات المحلية في المرحلة التالية.", color = Color(0xFF64748B), fontSize = 14.sp)
+                Text("قاعدة البيانات المحلية مفعّلة على هذا الكمبيوتر. الأرصدة المسجلة: $storedItems", color = Color(0xFF64748B), fontSize = 14.sp)
                 Spacer(Modifier.height(20.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     DesktopCard("المبيعات", "إدارة الفواتير والمرتجعات", Icons.Default.PointOfSale)
